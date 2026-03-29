@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KABINET LOGin</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f1ea;
+            background-image: url('https://www.transparenttextures.com/patterns/batik-fractal.png'); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-top: 8px solid #8B4513; /* Warna Cokelat Batik */
+            border-bottom: 8px solid #8B4513;
+        }
+
+        /* Animasi Surprise */
+        .surprise-animation {
+            animation: bounceIn 1.2s ease-out both;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.1); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .btn-primary, .btn-success {
+            background-color: #8B4513 !important;
+            border: none !important;
+        }
+
+        .btn-primary:hover, .btn-success:hover {
+            background-color: #D4AF37 !important;
+            color: #5D2E0B !important;
+        }
+
+        .hidden { display: none; }
+        .center { text-align: center; }
+        .logout { position: absolute; top: 10px; right: 10px; }
+        .photo { width: 200px; height: 200px; background-color: #ccc; margin: 0 auto; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 10px; }
+        .letter { display: none; margin-top: 20px; padding: 15px; background-color: #fff; border: 1px solid #ddd; border-radius: 10px; text-align: center; }
+        .rounded-circle { object-fit: cover; border: 3px solid #8B4513; }
+    </style>
+</head>
+<body>
+    <div id="login" class="container text-center">
+    <h2 class="mb-2" style="letter-spacing: 3px;">KABINET</h2>
+    <h1 class="mb-4" style="font-family: 'Georgia', serif; color: #5D2E0B; font-weight: bold; border-bottom: 3px solid #9a8235; display: inline-block; padding-bottom: 10px;">LOG!N</h1>
+    
+    <p class="text-muted mb-4">Selamat Datang di Arsip Rahasia.<br>Silakan Masukkan Akses.</p>
+    
+    <form id="loginForm" class="text-start">
+        <div class="mb-3">
+            <label for="username" class="form-label fw-bold">Username</label>
+            <input type="text" class="form-control border-secondary" id="username" placeholder="Masukkan Username" required>
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label fw-bold">Password</label>
+            <input type="password" class="form-control border-secondary" id="password" placeholder="Masukkan Password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2 shadow-sm">Login</button>
+    </form>
+    
+    <div style="width: 100%; height: 10px; background-image: radial-gradient(#D4AF37 2px, transparent 2px); background-size: 10px 10px; margin-top: 20px; opacity: 0.5;"></div>
+</div>
+
+    <div id="home" class="container hidden">
+    <div class="logout">
+        <button id="logoutBtn" class="btn btn-outline-danger btn-sm">Logout</button>
+    </div>
+    <h2 class="center mb-4">Data Diri</h2>
+    
+    <div class="center mb-4">
+        <img src="Foto Gerrard/Foto Profil.jpeg" alt="Foto Profil" class="rounded-circle" style="width: 150px; height: 150px;">
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-10 col-md-8"> <table class="table table-borderless">
+                <tbody>
+                    <tr>
+                        <td class="text-start fw-bold" style="width: 45%;">Nama</td>
+                        <td style="width: 5%;">:</td>
+                        <td class="text-start">Muhammad Gerrard Permana</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start fw-bold">Tanggal Lahir</td>
+                        <td>:</td>
+                        <td class="text-start">29-03-2008</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start fw-bold">Jenis Kelamin</td>
+                        <td>:</td>
+                        <td class="text-start">Laki-laki</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start fw-bold">Agama</td>
+                        <td>:</td>
+                        <td class="text-start">Islam (kyknya)</td>
+                    </tr>
+                    <tr>
+                        <td class="text-start fw-bold">Kewarganegaraan</td>
+                        <td>:</td>
+                        <td class="text-start">Indonesia</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-center mt-3">
+        <p class="text-muted"><em>*jika Data Diri sudah benar klik Next</em></p>
+        <button id="nextToSuccess" class="btn btn-success px-4">Next</button>
+    </div>
+</div>
+
+   <div id="success" class="container hidden">
+        <h2 id="successMsg" class="center mb-4">Selamat Anda Berhasil LOG!N</h2>
+        <div id="photoCarousel" class="hidden">
+            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="Foto Gerrard/Foto 1.jpeg" class="d-block w-100" alt="Photo 1">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="Foto Gerrard/Foto 2.jpeg" class="d-block w-100" alt="Photo 2">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+            <div class="text-center mt-4">
+                <button id="nextToSurprise" class="btn btn-success">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="surprise" class="container hidden surprise-animation">
+        <h2 class="center mb-4">SURPRISE!!</h2>
+        <div class="photo" id="clickPhoto">
+            <img src="Foto Gerrard/Foto 3.jpeg" alt="Foto Surprise" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+        </div>
+        <div class="letter" id="letter">
+            <p><strong>SELAMAT ULANG TAHUN GERRARD</strong></p>
+            <p>Semoga di hari ulang tahun lu ini selalu dipenuhi dengan kebahagian, serta jasmani & rohaninya sehat, dan pastinya sukses trus kedepannya.</p>
+            <p>OH IYAA, sebelumnya gw juga mau terimakasih banyak ke lu krn masih mau temenan sampai titik ini. Gw berharap kedepannya kita bisa saling menghargai disetiap momen entah itu dari foto ataupun yg lainny, krn kedepannya kita gk tau masih bisa main kyk dulu lagi atau gk. Setidaknya dari momen yg kita udh abadikan itu, nantinya kita bisa ngeliat lagi seberapa dekat kita dulu.</p>
+            <p>Jujur gw makin kesini rasanya makin campur aduk krn udh banyak yg dilewatin dari mabar, main yg ngedadak, dsb. Tapi semenjak lu pesantren dan gw kuliah rasanya kyk ada yg kurang wkwkwk (maap lebay). Pokoknya semoga kita bisa bareng trus ya, saling berkabar aja.</p>
+            <p>Trus menjadi diri sendiri ya!! Pokoknya gw pasti mendoakan lu yg terbaik untuk kedepannya..</p>
+        </div>
+        <div class="text-center mt-4">
+            <button id="nextToQuestionnaire" class="btn btn-success hidden">Next</button>
+        </div>
+    </div>
+
+    <div id="questionnaire" class="container hidden">
+        <h2 class="center mb-4">Kuesioner</h2>
+        <form id="questionForm">
+            <div class="mb-3">
+                <label for="email" class="form-label">Alamat Email:</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">
+                    <p><strong>Jadii, kapan kita main lagi, trus karaoke kpn nying?</strong></p>
+                    <p>(gk usah takut dikatain gay ya nying, karaokean gk memandang gender dan status ye monyed)</p>
+                </label>
+                <select class="form-select" id="question" required>
+                    <option value="">Pilih jawaban</option>
+                    <option value="A">A. Pertengahan Bulan (tentuin mau kpn)</option>
+                    <option value="B">B. Libur Semester</option>
+                    <option value="C">C. Liat nanti (tentuin secepatnya)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Submit</button>
+        </form>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Login logic
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if (username === 'Gerrard' && password === '29Maret') {
+                document.getElementById('login').classList.add('hidden');
+                document.getElementById('home').classList.remove('hidden');
+            } else {
+                alert('Username atau Password salah!');
+            }
+        });
+
+        // Next to success
+        document.getElementById('nextToSuccess').addEventListener('click', function() {
+            document.getElementById('home').classList.add('hidden');
+            document.getElementById('success').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('successMsg').classList.add('hidden');
+                document.getElementById('photoCarousel').classList.remove('hidden');
+            }, 2000);
+        });
+
+        // Next to surprise
+        document.getElementById('nextToSurprise').addEventListener('click', function() {
+            document.getElementById('success').classList.add('hidden');
+            document.getElementById('surprise').classList.remove('hidden');
+        });
+
+        // Click photo to show letter and next button
+        document.getElementById('clickPhoto').addEventListener('click', function() {
+            const letter = document.getElementById('letter');
+            const nextBtn = document.getElementById('nextToQuestionnaire');
+            if (letter.style.display === 'none' || letter.style.display === '') {
+                letter.style.display = 'block';
+                nextBtn.classList.remove('hidden');
+            } else {
+                letter.style.display = 'none';
+                nextBtn.classList.add('hidden');
+            }
+        });
+
+        // Next to questionnaire
+        document.getElementById('nextToQuestionnaire').addEventListener('click', function() {
+            document.getElementById('surprise').classList.add('hidden');
+            document.getElementById('questionnaire').classList.remove('hidden');
+        });
+
+        // Questionnaire submit
+        document.getElementById('questionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const question = document.getElementById('question').value;
+            const subject = 'Jawaban Kuesioner dari ' + email;
+            const body = 'Email: ' + email + '%0A' + 'Jawaban: ' + question;
+            const mailtoUrl = 'mailto:dff0895@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + body;
+            window.location.href = mailtoUrl;
+            alert('Email client terbuka dengan jawaban terisi. Kirim email untuk menyelesaikan.');
+            document.getElementById('questionnaire').classList.add('hidden');
+            document.getElementById('home').classList.remove('hidden');
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            document.getElementById('home').classList.add('hidden');
+            document.getElementById('login').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
